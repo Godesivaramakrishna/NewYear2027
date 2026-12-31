@@ -80,9 +80,6 @@ h3 b{animation:glow 2.5s ease-in-out infinite}
 <script>
 const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d');
 const LINK='';
-const song=$('song'),START=38,END=110;let done=false;
-function playSong(){done=false;if(song.readyState>=1){song.currentTime=START;song.muted=false;song.play().catch(()=>{})}else{song.muted=true;const s=()=>{if(!done)song.currentTime=START;song.muted=false};song.addEventListener('loadedmetadata',s,{once:true});song.play().then(()=>{if(song.readyState>=1&&song.currentTime<START)s()}).catch(()=>{song.muted=false})}}
-song.addEventListener('timeupdate',()=>{if(!done&&song.currentTime>=END){done=true;song.pause()}});
 let W,H,P=[],party=false,t=0;
 function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
 const D=[...Array(90)].map(()=>({a:Math.random()*6.28,r:Math.random(),y:Math.random(),s:Math.random()*2+.4}));
@@ -97,7 +94,7 @@ requestAnimationFrame(draw)})();
 function open_(){const n=$('n').value.trim();
 if([...n].length<3){$('n').animate([{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:220,iterations:2});$('n').focus();return}
 document.querySelectorAll('.who').forEach(e=>e.textContent=n);
-$('one').hidden=true;$('two').hidden=false;scrollTo(0,0);party=true;boom();boom();boom();playSong()}
+$('one').hidden=true;$('two').hidden=false;scrollTo(0,0);party=true;boom();boom();boom();$('song').play().catch(()=>{})}
 $('go').onclick=open_;
 addEventListener('pointerdown',e=>{for(let i=0;i<36;i++){const a=i/36*6.28,v=1.5+Math.random()*4;P.push({x:e.clientX,y:e.clientY,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1})}});$('n').onkeydown=e=>{if(e.key==='Enter')open_()};
 
