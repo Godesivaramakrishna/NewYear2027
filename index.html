@@ -87,16 +87,16 @@ let W=0,H=0,P=[],party=false,t=0,raf=0,last=0;
 const mob=()=>innerWidth<600;
 function size(){if(W===innerWidth&&Math.abs(H-innerHeight)<100)return;W=c.width=innerWidth;H=c.height=innerHeight}
 W=c.width=innerWidth;H=c.height=innerHeight;addEventListener('resize',size,{passive:true});
-function mkSpark(col){const cv=document.createElement('canvas');cv.width=cv.height=48;const g=cv.getContext('2d');g.strokeStyle=col;g.lineWidth=2.6;g.lineJoin='miter';g.beginPath();g.moveTo(24,6);g.quadraticCurveTo(25.5,22.5,42,24);g.quadraticCurveTo(25.5,25.5,24,42);g.quadraticCurveTo(22.5,25.5,6,24);g.quadraticCurveTo(22.5,22.5,24,6);g.closePath();g.stroke();return cv}
+function mkSpark(col){const cv=document.createElement('canvas');cv.width=cv.height=48;const g=cv.getContext('2d');g.strokeStyle=col;g.lineWidth=3.6;g.lineJoin='miter';g.beginPath();g.moveTo(24,6);g.quadraticCurveTo(25.5,22.5,42,24);g.quadraticCurveTo(25.5,25.5,24,42);g.quadraticCurveTo(22.5,25.5,6,24);g.quadraticCurveTo(22.5,22.5,24,6);g.closePath();g.stroke();return cv}
 const sp1=mkSpark('#ffc25a'),sp2=mkSpark('#ffd27a');
-const D=[...Array(mob()?40:80)].map(()=>({a:Math.random()*6.28,r:Math.random(),y:Math.random(),s:Math.random()*2+.4,sp:sp1}));
-function boom(){if(P.length>(mob()?140:220))return;const X=W*(.12+Math.random()*.76),Y=H*(.08+Math.random()*.35),n=mob()?30:52;for(let i=0;i<n;i++){const a=i/n*6.28,v=1.1+Math.random()*2.6;P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,sp:sp2})}}
+const D=[...Array(mob()?45:90)].map(()=>({a:Math.random()*6.28,r:Math.random(),y:Math.random(),s:Math.random()*2+.4,sp:sp1}));
+function boom(){if(P.length>(mob()?160:240))return;const X=W*(.12+Math.random()*.76),Y=H*(.08+Math.random()*.35),n=mob()?36:56;for(let i=0;i<n;i++){const a=i/n*6.28,v=1.1+Math.random()*2.6;P.push({x:X,y:Y,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,sp:sp2})}}
 function draw(now){if(document.hidden){raf=0;last=0;return}const dt=last?Math.min((now-last)/16.667,2):1;last=now;t+=.0038*dt;x.clearRect(0,0,W,H);
-for(let i=0;i<D.length;i++){const d=D[i],z=Math.sin(d.a+t*2),R=(.25+d.r*.6)*Math.max(W*.5,220),sz=10+d.s*7*(1+z*.35);
+for(let i=0;i<D.length;i++){const d=D[i],z=Math.sin(d.a+t*2),R=(.25+d.r*.6)*Math.max(W*.5,220),sz=(7+d.s*5*(1+z*.4))*.75;
 x.globalAlpha=.35+.45*Math.abs(Math.sin(t*8+d.a));
 x.drawImage(d.sp,W/2+Math.cos(d.a+t*2)*R-sz*.5,d.y*H+z*26-sz*.5,sz,sz)}
-if(party&&Math.random()<.022*dt)boom();
-for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.u*dt;p.y+=p.v*dt;p.v+=.024*dt;const dr=Math.pow(.98,dt);p.u*=dr;p.v*=dr;p.l-=.014*dt;if(p.l<=0){P.splice(i,1);continue}const sz=16;x.globalAlpha=p.l;x.drawImage(p.sp,p.x-8,p.y-8,sz,sz)}
+if(party&&Math.random()<.024*dt)boom();
+for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.u*dt;p.y+=p.v*dt;p.v+=.024*dt;const dr=Math.pow(.98,dt);p.u*=dr;p.v*=dr;p.l-=.013*dt;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.drawImage(p.sp,p.x-4.5,p.y-4.5,9,9)}
 raf=requestAnimationFrame(draw)}
 raf=requestAnimationFrame(draw);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf){last=0;raf=requestAnimationFrame(draw)}});
